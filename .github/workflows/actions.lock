@@ -3,6 +3,8 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
+    '.github/workflows/pr-agent.yml':
+        - 'the-pr-agent/pr-agent@main'
     '.github/workflows/renovate-config-validator.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/reusable-verify-actions-lock.yml':
@@ -15,3 +17,8 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
+    'the-pr-agent/pr-agent@main':
+        ref: 'main'
+        commit: 'sha1-c5af43a14fc9830574e37edce3b7a85a31d68555'
+        owner_id: 264152072
+        repo_id: 662766482
