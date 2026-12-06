@@ -12,8 +12,7 @@
 - `default.json` — Renovate shared preset。`github>ymmmtym/.github` として継承される。
 - `renovate.json` — このリポジトリ自身の Renovate 設定。
 - `.github/workflows/actions.lock` — ワークフロー依存の機械生成 lockfile。
-- `.github/workflows/verify-actions-lock.yml` — PR と `main` への push で lockfile を検証。
-- `.github/workflows/reusable-verify-actions-lock.yml` — 他リポジトリから呼べる再利用可能版。
+- `.github/workflows/verify-actions-lock.yml` — PR と `main` への push で lockfile を検証し、`workflow_call` で他リポジトリからも再利用できる。
 - `.github/ACTIONS_LOCK.md` — lockfile の更新・検証手順。
 - `.github/ISSUE_TEMPLATE/` — Issue テンプレートと `config.yml`。
 - `SECURITY.md` — デフォルトのセキュリティポリシー（全リポジトリへ継承）。
