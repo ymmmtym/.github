@@ -25,7 +25,10 @@
 `Verify Actions lockfile` ワークフローが PR と `main` への push で検証を実行します。
 更新・検証の手順は [.github/ACTIONS_LOCK.md](.github/ACTIONS_LOCK.md) を参照してください。
 
-#### Verify Actions lockfile（再利用可能ワークフロー）
+#### Verify Actions lockfile（テンプレート / 再利用）
+
+このワークフローは `workflow_call` をサポートしており、他リポジトリから再利用できます。
+このリポジトリ自身でも PR / `main` への push / 手動実行で検証を行います。
 
 呼び出し側リポジトリにワークフローを追加します。
 
@@ -43,11 +46,10 @@ permissions:
 
 jobs:
   verify:
-    uses: ymmmtym/.github/.github/workflows/reusable-verify-actions-lock.yml@main
+    uses: ymmmtym/.github/.github/workflows/verify-actions-lock.yml@main
 ```
 
 - 呼び出し側リポジトリにも `.github/workflows/actions.lock` が必要です。
-- `reusable-verify-actions-lock.yml` は `workflow_call` 専用のため、この `.github` リポジトリの push/PR では実行されません。
 - 必要に応じて `@main` ではなくタグやコミット SHA で参照を固定してください。
 
 ## デフォルトコミュニティヘルスファイル
